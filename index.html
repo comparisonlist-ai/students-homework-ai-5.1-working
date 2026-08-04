@@ -1,1 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="theme-color"
+        content="#1565C0">
+
+    <meta
+        name="description"
+        content="Students Homework AI - Smart AI Homework Help for CBSE Classes 6 to 10">
+
+    <meta
+        name="keywords"
+        content="CBSE, NCERT, AI Homework, Class 6, Class 7, Class 8, Class 9, Class 10">
+
+    <meta
+        name="author"
+        content="Sibaram Dalabehera">
+
+    <title>
+
+        Students Homework AI
+
+    </title>
+
+    <link
+        rel="icon"
+        href="images/logo.png"
+        type="image/png">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<div id="app">
+
+<div
+    id="appMessage"
+    class="app-message hidden">
+</div>
+
+<!-- =====================================================
+HOME SCREEN
+===================================================== -->
+
+<section
+    id="homeScreen"
+    class="screen">
+
+    <div class="home-container">
+
+        <img
+            src="images/logo.png"
+            alt="Students Homework AI"
+            class="home-logo">
+
+        <h1 class="home-title">
+
+            Students Homework AI
+
+        </h1>
+
+        <p class="home-subtitle">
+
+            AI Homework Help for
+            CBSE Classes 6–10
+
+        </p>
+
+        <button
+            class="primary-btn"
+            onclick="showRegistrationScreen()">
+
+            🚀 Start FREE Trial
+
+        </button>
+
+        <div class="login-card">
+
+            <h3>
+
+                Already Registered?
+
+            </h3>
+
+            <button
+                class="secondary-btn"
+                onclick="showLoginScreen()">
+
+                🔐 Student Login
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+REGISTRATION SCREEN
+===================================================== -->
+
+<section
+    id="registrationScreen"
+    class="screen hidden">
+
+    <button
+        class="back-btn"
+        onclick="showHome()">
+
+        ← Back
+
+    </button>
+
+    <div class="card">
+
+        <h2>
+
+            Student Registration
+
+        </h2>
+
+        <p>
+
+            Register once and receive
+            your unique Student ID.
+
+        </p>
+
+        <form
+            id="registrationForm">
+
+            <div class="form-group">
+
+                <label>
+
+                    Student Name
+
+                </label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter Student Name"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Select Class
+
+                </label>
+
+                <select
+                    id="studentClass"
+                    required>
+
+                    <option value="">
+
+                        Choose Class
+
+                    </option>
+
+                    <option value="6">
+
+                        Class 6
+
+                    </option>
+
+                    <option value="7">
+
+                        Class 7
+
+                    </option>
+
+                    <option value="8">
+
+                        Class 8
+
+                    </option>
+
+                    <option value="9">
+
+                        Class 9
+
+                    </option>
+
+                    <option value="10">
+
+                        Class 10
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Mobile Number
+
+                </label>
+
+                <input
+                    type="tel"
+                    id="studentMobile"
+                    maxlength="10"
+                    placeholder="10 Digit Mobile Number"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Parent Mobile (Optional)
+
+                </label>
+
+                <input
+                    type="tel"
+                    id="parentMobile"
+                    maxlength="10"
+                    placeholder="Parent Mobile Number">
+
+            </div>
+
+            <button
+                type="submit"
+                id="registerButton"
+                class="primary-btn">
+
+                🚀 Register
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+    <!-- =====================================================
+LOGIN SCREEN
+===================================================== -->
+
+<section
+    id="loginScreen"
+    class="screen hidden">
+
+    <button
+        class="back-btn"
+        onclick="showHome()">
+
+        ← Back
+
+    </button>
+
+    <div class="card">
+
+        <h2>
+
+            Student Login
+
+        </h2>
+
+        <input
+            type="text"
+            id="loginStudentId"
+            placeholder="Student ID">
+
+        <input
+            type="tel"
+            id="loginMobile"
+            maxlength="10"
+            placeholder="Registered Mobile Number">
+
+        <button
+            class="primary-btn"
+            onclick="loginStudent()">
+
+            🔐 Login
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+DASHBOARD
+===================================================== -->
+
+<section
+    id="dashboardScreen"
+    class="screen hidden">
+
+    <div class="card">
+
+        <h2>
+
+            🎓 Student Dashboard
+
+        </h2>
+
+        <div
+            id="studentInfo">
+
+        </div>
+
+        <h3>
+
+            Choose Your Class
+
+        </h3>
+
+        <div class="class-grid">
+
+            <button
+                onclick="selectClass('6')">
+
+                Class 6
+
+            </button>
+
+            <button
+                onclick="selectClass('7')">
+
+                Class 7
+
+            </button>
+
+            <button
+                onclick="selectClass('8')">
+
+                Class 8
+
+            </button>
+
+            <button
+                onclick="selectClass('9')">
+
+                Class 9
+
+            </button>
+
+            <button
+                onclick="selectClass('10')">
+
+                Class 10
+
+            </button>
+
+        </div>
+
+        <br>
+
+        <button
+            class="secondary-btn"
+            onclick="logoutStudent()">
+
+            🚪 Logout
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+SUBJECT SCREEN
+===================================================== -->
+
+<section
+    id="subjectScreen"
+    class="screen hidden">
+
+    <button
+        class="back-btn"
+        onclick="showDashboard()">
+
+        ← Back
+
+    </button>
+
+    <h2
+        id="selectedClassTitle">
+
+        Choose Subject
+
+    </h2>
+
+    <div class="subject-grid">
+
+        <button
+            onclick="openHomework('Mathematics')">
+
+            ➗ Mathematics
+
+        </button>
+
+        <button
+            onclick="openHomework('Science')">
+
+            🔬 Science
+
+        </button>
+
+        <button
+            onclick="openHomework('English')">
+
+            📖 English
+
+        </button>
+
+        <button
+            onclick="openHomework('Social Science')">
+
+            🌍 Social Science
+
+        </button>
+
+        <button
+            onclick="openHomework('Hindi')">
+
+            🇮🇳 Hindi
+
+        </button>
+
+        <button
+            onclick="openHomework('Computer Science')">
+
+            💻 Computer Science
+
+        </button>
+
+    </div>
+
+</section>
+
+    <!-- =====================================================
+HOMEWORK SCREEN
+===================================================== -->
+
+<section
+    id="homeworkScreen"
+    class="screen hidden">
+
+    <button
+        class="back-btn"
+        onclick="showSubjectScreen()">
+
+        ← Back
+
+    </button>
+
+    <h2
+        id="selectedSubjectTitle">
+
+        Homework Help
+
+    </h2>
+
+    <p class="text-center">
+
+        Choose how you want to ask your homework question.
+
+    </p>
+
+    <div class="action-grid">
+
+        <button
+            onclick="showQuestionScreen()">
+
+            ✍️
+            <br>
+            Type Question
+
+        </button>
+
+        <button
+            onclick="startOCR()">
+
+            📷
+            <br>
+            Scan Homework
+
+        </button>
+
+        <button
+            onclick="startVoiceInput()">
+
+            🎤
+            <br>
+            Voice Question
+
+        </button>
+
+        <button
+            onclick="openNCERTSolutions()">
+
+            📚
+            <br>
+            NCERT Solutions
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+QUESTION SCREEN
+===================================================== -->
+
+<section
+    id="questionScreen"
+    class="screen hidden">
+
+    <button
+        class="back-btn"
+        onclick="showHomeworkScreen()">
+
+        ← Back
+
+    </button>
+
+    <div class="card">
+
+        <h2>
+
+            Ask Your Homework Question
+
+        </h2>
+
+        <textarea
+            id="questionInput"
+            rows="7"
+            placeholder="Type your homework question here...">
+
+        </textarea>
+
+        <button
+            class="primary-btn"
+            onclick="askAI()">
+
+            🤖 Get Answer
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+LOADING SCREEN
+===================================================== -->
+
+<section
+    id="loadingScreen"
+    class="screen hidden">
+
+    <div class="loading-card">
+
+        <div class="loader"></div>
+
+        <h2>
+
+            AI is Preparing Your Answer...
+
+        </h2>
+
+        <p>
+
+            Please wait...
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+ANSWER SCREEN
+===================================================== -->
+
+<section
+    id="answerScreen"
+    class="screen hidden">
+
+    <button
+        class="back-btn"
+        onclick="showQuestionScreen()">
+
+        ← Ask Another Question
+
+    </button>
+
+    <div class="card">
+
+        <h2>
+
+            ✅ AI Answer
+
+        </h2>
+
+        <div
+            id="answerContainer">
+
+        </div>
+
+        <br>
+
+        <button
+            class="secondary-btn"
+            onclick="copyAnswer()">
+
+            📋 Copy Answer
+
+        </button>
+
+    </div>
+
+</section>
+<!-- =====================================================
+HIDDEN FILE INPUTS
+===================================================== -->
+
+<input
+    type="file"
+    id="ocrFileInput"
+    accept="image/*"
+    capture="environment"
+    hidden>
+
+<input
+    type="file"
+    id="imageInput"
+    accept="image/*"
+    hidden>
+
+</div>
+
+<!-- =====================================================
+FOOTER
+===================================================== -->
+
+<footer class="app-footer">
+
+    <div class="footer-logo">
+
+        <img
+            src="images/logo.png"
+            alt="Students Homework AI"
+            class="footer-logo-img">
+
+    </div>
+
+    <h3>
+
+        Students Homework AI
+
+    </h3>
+
+    <p>
+
+        Smart AI Homework Help
+        for CBSE Classes 6–10
+
+    </p>
+
+    <p>
+
+        📚 NCERT Friendly
+
+    </p>
+
+    <p>
+
+        🤖 Powered by Artificial Intelligence
+
+    </p>
+
+    <p>
+
+        🌐 studentshomeworkai.in
+
+    </p>
+
+    <div class="footer-links">
+
+        <button
+            onclick="showPrivacyPolicy()">
+
+            Privacy Policy
+
+        </button>
+
+        <button
+            onclick="showTerms()">
+
+            Terms & Conditions
+
+        </button>
+
+        <button
+            onclick="contactUs()">
+
+            Contact Us
+
+        </button>
+
+    </div>
+
+    <p class="footer-copy">
+
+        © 2026 Students Homework AI
+
+    </p>
+
+    <p>
+
+        Made with ❤️ by Sibaram
+
+    </p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
+    
